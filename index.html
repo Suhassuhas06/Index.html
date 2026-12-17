@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login Page</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .login-container {
+        width: 380px;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .login-container h2 {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #333;
+        font-size: 28px;
+    }
+    .login-container p {
+        text-align: center;
+        color: #777;
+        margin-bottom: 30px;
+    }
+    .input-group {
+        margin-bottom: 20px;
+    }
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: bold;
+    }
+    .input-group input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+    }
+    .input-group input:focus {
+        border-color: #667eea;
+    }
+    .options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+    .options label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    a {
+        text-decoration: none;
+        color: #667eea;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+    .login-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 8px;
+        background: #667eea;
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .login-btn:hover {
+        background: #764ba2;
+    }
+    .register-link {
+        text-align: center;
+        margin-top: 25px;
+        color: #555;
+        font-size: 14px;
+    }
+    #message {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 14px;
+    }
+    @media (max-width: 450px) {
+        .login-container {
+            width: 90%;
+            padding: 30px 20px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="login-container">
+    <h2>Welcome Back!</h2>
+    <p>Please login to your account</p>
+    <form id="loginForm">
+        <div class="input-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required>
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required>
+        </div>
+        <div class="options">
+            <label>
+                <input type="checkbox" id="showPassword">
+                Show Password
+            </label>
+            <a href="#" id="forgotPassword">Forgot Password?</a>
+        </div>
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+        <div id="message"></div>
+    </form>
+    <div class="register-link">
+        Don't have an account?
+        <a href="#" id="registerLink">Register Now</a>
+    </div>
+</div>
+<script>
+    // Show or Hide Password
+    document.getElementById("showPassword").addEventListener("change", function () {
+        let password = document.getElementById("password");
+        if (this.checked) {
+            password.type = "text";
+        } else {
+            password.type = "password";
+        }
+    });
+    // Login Form Validation
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value;
+        let message = document.getElementById("message");
+        if (email === "" || password === "") {
+            message.style.color = "red";
+            message.textContent = "Please fill in all fields.";
+        } else {
+            message.style.color = "green";
+            message.textContent = "Login form submitted successfully!";
+        }
+    });
+    // Forgot Password
+    document.getElementById("forgotPassword").addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Please contact the administrator to reset your password.");
+    });
+    // Register Link
+    document.getElementById("registerLink").addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Registration page is coming soon!");
+    });
+</script>
+</body>
+</html>
